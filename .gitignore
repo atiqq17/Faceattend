@@ -1,0 +1,14 @@
+# Secrets: database and Gmail app passwords
+web/config.php
+
+# Student face images and the trained model (private data)
+face_service/data/
+face_service/.venv/
+__pycache__/
+
+# Thesis, slides and screenshots stay out of the code repository
+docs/
+
+# Office lock files and editor files
+~$*
+.vscode/
