@@ -72,3 +72,47 @@ function csrf_field(): string
 {
     return '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
 }
+
+// After a POST, redirect and show a one-time message, so reloading does not submit twice.
+function flash(string $message, string $type = 'ok'): void
+{
+    $_SESSION['flash'][] = [$type, $message];
+}
+
+function take_flashes(): array
+{
+    $list = $_SESSION['flash'] ?? [];
+    unset($_SESSION['flash']);
+    return $list;
+}
+
+function redirect(string $url): never
+{
+    header('Location: ' . $url);
+    exit;
+}
+
+// MySQL error 1062: a UNIQUE value (username, student number, code) already exists.
+function is_duplicate(PDOException $e): bool
+{
+    return ($e->errorInfo[1] ?? 0) === 1062;
+}
+
+const USERNAME_RULE = '/^[A-Za-z0-9_.]{3,50}$/';
+const MIN_PASSWORD = 8;
+
+// Checks shared by the user and student forms. Returns a list of error messages.
+function check_account(string $username, string $password, bool $password_required, string $email): array
+{
+    $errors = [];
+    if (!preg_match(USERNAME_RULE, $username)) {
+        $errors[] = 'Username must be 3 to 50 letters, numbers, dots or underscores.';
+    }
+    if (($password_required || $password !== '') && strlen($password) < MIN_PASSWORD) {
+        $errors[] = 'Password must have at least ' . MIN_PASSWORD . ' characters.';
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Email address is not valid.';
+    }
+    return $errors;
+}

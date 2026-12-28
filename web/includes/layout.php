@@ -20,7 +20,8 @@ const MENU = [
 
 const ROLE_LABEL = ['admin' => 'Administrator', 'lecturer' => 'Lecturer', 'student' => 'Student'];
 
-function page_start(string $title, array $user): void
+// $menu_path: the menu item to highlight, when the page is not itself in the menu.
+function page_start(string $title, array $user, ?string $menu_path = null): void
 {
     ?>
 <!DOCTYPE html>
@@ -45,11 +46,25 @@ function page_start(string $title, array $user): void
 <div class="shell">
 <nav class="menu">
 <?php foreach (MENU[$user['role']] as [$label, $path]): ?>
-    <a href="<?= BASE . $path ?>"<?= $_SERVER['SCRIPT_NAME'] === BASE . $path ? ' class="active" aria-current="page"' : '' ?>><?= h($label) ?></a>
+    <a href="<?= BASE . $path ?>"<?= ($menu_path ?? substr($_SERVER['SCRIPT_NAME'], strlen(BASE))) === $path ? ' class="active" aria-current="page"' : '' ?>><?= h($label) ?></a>
 <?php endforeach; ?>
 </nav>
 <main class="content">
-<?php
+<?php foreach (take_flashes() as [$type, $message]): ?>
+    <p class="flash <?= $type ?>" role="status"><?= h($message) ?></p>
+<?php endforeach;
+}
+
+// Tabs of the "Students, courses and classes" page (thesis Figure 3.11).
+function academic_tabs(string $current): void
+{
+    $tabs = ['academics.php' => 'Students', 'courses.php' => 'Courses', 'classes.php' => 'Classes', 'enrolments.php' => 'Enrolments'];
+    echo '<nav class="tabs">';
+    foreach ($tabs as $file => $label) {
+        $attr = $file === $current ? ' class="active" aria-current="page"' : '';
+        echo '<a href="' . $file . '"' . $attr . '>' . $label . '</a>';
+    }
+    echo '</nav>';
 }
 
 function page_end(): void
