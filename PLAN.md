@@ -27,8 +27,9 @@ faceattend/
     api/                    recognise.php, close_session.php (called by JavaScript)
     assets/                 css, js
   face_service/             Python service
-    app.py                  Flask: /train, /recognise
-    train.py                builds the LBPH model from the saved images
+    app.py                  Flask: /faces, /train, /recognise
+    faces.py                detection, saving and LBPH training
+    test_faces.py           unit tests
     data/faces/<student_id>/   the ten images of each student (protected folder)
     data/model.yml          trained LBPH model
   database/
@@ -66,7 +67,7 @@ Each step ends with something you can run and check. Do them in this order, beca
 | 1 | XAMPP running, `schema.sql`, `seed.sql`, `config.php`, `db.php` | The tables exist and PHP can read a user | database |
 | 2 | Login, logout, role menu, page guard | A student cannot open a lecturer page (TC03) | FR01, FR02 |
 | 3 | Admin: users, students, courses, classes, enrol | Data saved and listed (TC04) | FR03 to FR05 |
-| 4 | Face registration page and `train.py` | Ten images saved, model file trained | FR06 |
+| 4 | Face registration page and `faces.py` training | Ten images saved, model file trained | FR06 |
 | 5 | Flask `/recognise` tested alone with a photo | Correct ID for a registered face, unknown for a stranger | FR08 |
 | 6 | Attendance session: open, camera loop, save Present or Late, close with Absent | One full class run by hand | FR07 to FR10 |
 | 7 | Records page with manual correction and remark | Status changed and remark saved | FR11 |

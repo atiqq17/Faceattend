@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form = ['id' => 0, 'student_no' => '', 'name' => '', 'email' => '', 'username' => ''];
 }
 
-$students = db()->query('SELECT s.id, s.student_no, s.name, s.email, COALESCE(f.image_count, 0) > 0 AS has_face
+$students = db()->query('SELECT s.id, s.student_no, s.name, s.email, f.trained_at IS NOT NULL AS has_face
                          FROM students s LEFT JOIN face_data f ON f.student_id = s.id
                          ORDER BY s.student_no')->fetchAll();
 

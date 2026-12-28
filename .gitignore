@@ -3,6 +3,7 @@ web/config.php
 
 # Student face images and the trained model (private data)
 face_service/data/
+# The Python environment lives in %USERPROFILE%\.venvs\faceattend, outside OneDrive
 face_service/.venv/
 __pycache__/
 
@@ -12,3 +13,6 @@ docs/
 # Office lock files and editor files
 ~$*
 .vscode/
+
+# Local editor setting with this laptop's path
+face_service/pyrightconfig.json
